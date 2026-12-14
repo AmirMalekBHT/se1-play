@@ -1,6 +1,7 @@
 package numbers;
 
 import java.util.Collection;
+import java.util.Set;
 
 import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -99,5 +100,23 @@ public class Numbers_7a_find_sums_Tests {
                 () -> testObj.findSums(null, 0));
         // 
         assertEquals("illegal argument: null", ex.getMessage());
+    }
+
+    @Test
+    void test651_findAllSums_zeroTarget_returnsEmptySet() {
+        Numbers numbers = new NumbersImpl();
+
+        Set<Set<Integer>> actual = numbers.findAllSums(new int[] {1, 2, 3}, 0);
+
+        assertEquals(Set.of(), actual);
+    }
+
+    @Test
+    void test652_findAllSums_negativeAndBreakBranch() {
+        Numbers numbers = new NumbersImpl();
+
+        Set<Set<Integer>> actual = numbers.findAllSums(new int[] {-1, 2}, 1);
+
+        assertEquals(Set.of(Set.of(-1, 2)), actual);
     }
 }
