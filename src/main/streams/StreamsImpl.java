@@ -31,7 +31,11 @@ class StreamsImpl implements Streams {
     @Override
     public List<Integer> filteredNumbers(
             Function<Integer, Boolean> filterFunction, int limit) {
-        throw new UnsupportedOperationException();
+
+        return Stream.generate(() -> rand.nextInt(1000))
+                .filter(n -> filterFunction.apply(n))
+                .limit(limit)
+                .toList();
     }
 
     @Override

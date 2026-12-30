@@ -3,6 +3,8 @@ package streams;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Stream;
+import java.util.stream.IntStream;
+
 
 
 /**
@@ -40,12 +42,16 @@ public interface Streams {
     /**
      * FILL-IN a lambda expression returning true if n is divisable by three.
      */
-    static final Function<Integer, Boolean> div3Filter = n -> true;
+    static final Function<Integer, Boolean> div3Filter = n -> n % 3 == 0;
 
     /**
      * FILL-IN a lambda expression returning true if n has three-digits and is a prime number.
      */
-    static final Function<Integer, Boolean> primeFilter = n -> true;
+    static final Function<Integer, Boolean> primeFilter =
+        n -> n >= 100 && n <= 999
+        && IntStream.rangeClosed(2, (int) Math.sqrt(n))
+                .noneMatch(d -> n % d == 0);
+                
 
     /**
      * Aufgabe 4: Apply {@code filterFunction} to a stream of random integer numbers
