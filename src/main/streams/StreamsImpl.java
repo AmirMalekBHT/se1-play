@@ -95,11 +95,28 @@ class StreamsImpl implements Streams {
 
     @Override
     public long calculateOrderValue(List<Order> orders) {
-        throw new UnsupportedOperationException();
+        if (orders == null) {
+            throw new IllegalArgumentException("orders argument is null.");
+        }
+
+        return orders.stream()
+                .mapToLong(order -> order.units() * order.unitPrice())
+                .sum();
     }
 
     @Override
     public List<Order> sortOrdersByValue(List<Order> orders) {
-        throw new UnsupportedOperationException();
+        if (orders == null) {
+            throw new IllegalArgumentException("orders argument is null.");
+        }
+
+        return orders.stream()
+                .sorted((o1, o2) -> {
+                    long wert1 = o1.units() * o1.unitPrice();
+                    long wert2 = o2.units() * o2.unitPrice();
+
+                    return Long.compare(wert2, wert1);
+                })
+                .toList();
     }
 }
