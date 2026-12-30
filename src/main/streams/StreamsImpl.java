@@ -17,12 +17,15 @@ class StreamsImpl implements Streams {
 
     @Override
     public Stream<Integer> tenEvenRandomNumbers() {
-        throw new UnsupportedOperationException();
+        return Stream.generate(() -> rand.nextInt(1000))
+                .filter(n -> n > 0 && n % 2 == 0)
+                .limit(10);
     }
 
-    @Override
+   @Override
     public Stream<Integer> tenSortedEvenRandomNumbers() {
-        throw new UnsupportedOperationException();
+        return tenEvenRandomNumbers()
+                .sorted();
     }
 
     @Override
