@@ -40,17 +40,57 @@ class StreamsImpl implements Streams {
 
     @Override
     public List<String> filteredNames(List<String> names, String regex) {
-        throw new UnsupportedOperationException();
+
+        if (names == null || regex == null) {
+            throw new IllegalArgumentException(
+                    "names or regex argument is null.");
+        }
+
+        return names.stream()
+                .filter(name -> name.matches(regex))
+                .toList();
     }
 
     @Override
     public List<String> sortedNames(List<String> names, int limit) {
-        throw new UnsupportedOperationException();
+
+        if (names == null) {
+            throw new IllegalArgumentException(
+                    "names argument is null.");
+        }
+
+        if (limit < 0) {
+            throw new IllegalArgumentException(
+                    "limit argument is negative: " + limit + ".");
+        }
+
+        return names.stream()
+                .sorted()
+                .limit(limit)
+                .toList();
     }
 
     @Override
     public List<String> sortedNamesByLength(List<String> names) {
-        throw new UnsupportedOperationException();
+
+        if (names == null) {
+            throw new IllegalArgumentException(
+                    "names argument is null.");
+        }
+
+        return names.stream()
+                .sorted((n1, n2) -> {
+
+                    int vergleich = Integer.compare(
+                            n1.length(), n2.length());
+
+                    if (vergleich != 0) {
+                        return vergleich;
+                    }
+
+                    return n1.compareTo(n2);
+                })
+                .toList();
     }
 
     @Override
